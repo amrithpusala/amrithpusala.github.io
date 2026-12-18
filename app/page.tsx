@@ -16,7 +16,7 @@ const DIRECTORIES = [
 
 const RESEARCH = [
   {
-    what: "Reproduced a training-free counterfactual pipeline on all 186 CARLA cases, matching the paper's recovery score",
+    what: 'Reproduced a training-free counterfactual pipeline (paper accepted at AAAI) on all 186 CARLA cases, matching its recovery score',
     fig: '0.682 vs 0.682',
   },
   {
@@ -28,15 +28,23 @@ const RESEARCH = [
     fig: '+5.3 dB PSNR',
   },
   {
-    what: 'Tested on real nuScenes driving and found the CARLA gain did not transfer',
-    fig: '7 real scenes',
+    what: "Rendered counterfactuals in reconstructed real driving scenes: a scripted lead-car brake on nuScenes matched the CARLA benchmark's effect size",
+    fig: '0.039 vs 0.029',
   },
   {
-    what: "Showed that swapping in rendered ground truth can flip a benchmark's method rankings, with hypotheses written before running",
-    fig: '186 cases',
+    what: 'Built a ground-truth-free check that flags bad novel views from the share of a car the cameras never saw',
+    fig: 'τ = 0.81',
   },
   {
-    what: 'Building a counterfactual benchmark rendered entirely from reconstructed real driving scenes (nuScenes, 6 cameras + LiDAR)',
+    what: 'Converted Waymo Perception scenes into Waymax traffic-simulator scenarios and back with a near-lossless round trip',
+    fig: '< 0.1 mm error',
+  },
+  {
+    what: 'Rendered a simulator-controlled brake on real Waymo footage, with edit checks passing',
+    fig: '7 of 8 checks',
+  },
+  {
+    what: 'Building a counterfactual benchmark from reconstructed real driving scenes with reactive simulated traffic (Waymax)',
     fig: 'in progress',
   },
 ]
@@ -53,9 +61,9 @@ type Entry = {
 const EXPERIENCE: Entry[] = [
   {
     org: 'Johnson & Johnson',
-    date: 'Aug 2026 to present',
-    role: 'Undergraduate data analyst',
-    body: 'QA and documentation review for an internal R package used for exposure-response analysis in clinical pharmacology. Reproduced Kaplan-Meier and Cox regression results against reference values, audited the docs of every exported function with an AI assistant and verified each finding by hand before filing, then fixed what R CMD check surfaced. Full suite at 499 passes and 0 failures; both PRs passed all 7 CI builds.',
+    date: 'Aug to Dec 2026',
+    role: 'Software developer (R)',
+    body: "Contributed 6 merge-ready PRs to an internal R package for exposure-response analysis in clinical pharmacology, through a Jira, Bitbucket, and Jenkins CI/CD workflow. Wrote ~100 testthat unit tests for 4 untested modules, reaching 98 to 100% line coverage without touching source code. Fixed a plotting bug that silently deleted users' workspace variables, turned 31 crashing tests into clean skips when optional packages are missing, and kept every build passing through upstream API changes and merge conflicts.",
   },
   {
     org: 'MSquare Technologies',
