@@ -174,25 +174,48 @@ h3 {
 /* ---------- sections ---------- */
 
 .section {
-  margin-top: 96px;
-  padding-top: 20px;
-  border-top: 1px solid var(--rule);
+  margin-top: 150px;
   display: flex;
   flex-direction: column;
-  gap: 28px;
-  scroll-margin-top: 24px;
+  gap: 36px;
+  scroll-margin-top: 0;
 }
 
 .section.first {
   margin-top: 0;
 }
 
-.section > h2 {
+/* Section header: big, sticky while you're inside the section, with a
+   bright rule so moving from one section to the next is obvious. */
+.sec-head {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  flex-wrap: wrap;
+  padding: 22px 0 16px;
+  border-bottom: 1px solid var(--rule);
+  background: rgba(12, 12, 12, 0.88);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.sec-head h2 {
   font-family: var(--mono);
-  font-size: clamp(17px, 2.2vw, 20px);
+  font-size: clamp(22px, 3.2vw, 32px);
   font-weight: 500;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
   color: var(--bright);
+}
+
+.sec-count {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--dim);
 }
 
 .about-lead {
@@ -210,52 +233,140 @@ h3 {
   color: var(--dim);
 }
 
-.entries {
+/* ---------- items: one per org / project ---------- */
+
+.items {
   display: flex;
   flex-direction: column;
-  gap: 48px;
+  max-width: 720px;
 }
 
-.entry {
+.item {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 2px;
+  padding: 30px 0;
+  border-top: 1px solid var(--rule-soft);
 }
 
-.entry.spaced {
-  gap: 20px;
+.item.with-logo {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  column-gap: 20px;
 }
 
-.head {
+.item-main {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 4px 24px;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
 }
 
-.head .org {
-  font-size: 18px;
+.item:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.item .org {
+  font-size: 20px;
+  line-height: 1.3;
   font-weight: 600;
+  letter-spacing: -0.015em;
   color: var(--bright);
 }
 
-.head .title {
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--bright);
+.item .role {
+  font-size: 15.5px;
+  font-weight: 500;
+  color: var(--text);
 }
 
-.date,
-.role {
+.date {
   font-family: var(--mono);
   font-size: 13px;
   color: var(--dim);
 }
 
-.body {
-  max-width: 680px;
+.item .body {
+  margin-top: 12px;
+  max-width: 620px;
+  font-size: 15.5px;
+  color: #a6a6a6;
   text-wrap: pretty;
+}
+
+/* ---------- logos ---------- */
+
+/* The wrapper pops in on scroll; the tile inside reacts to hover. */
+.logo-wrap {
+  display: block;
+}
+
+.logo {
+  width: 44px;
+  height: 44px;
+  margin-top: 2px;
+  border-radius: 11px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #161616;
+  box-shadow: inset 0 0 0 1px #2a2a2a;
+  transition:
+    transform 0.45s cubic-bezier(0.2, 0.9, 0.25, 1.3),
+    box-shadow 0.3s ease;
+}
+
+.logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.mono-tile {
+  font-family: var(--mono);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  color: #ededed;
+}
+
+.item:hover .logo {
+  transform: translateY(-3px) rotate(-6deg) scale(1.08);
+  box-shadow:
+    inset 0 0 0 1px #3a3a3a,
+    0 8px 20px rgba(0, 0, 0, 0.6);
+}
+
+.item-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 24px;
+}
+
+.item-head .body {
+  margin-top: 0;
+}
+
+.links {
+  display: flex;
+  gap: 18px;
+  font-family: var(--mono);
+  font-size: 13px;
+}
+
+.fig {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--accent);
+}
+
+.item > .fig {
+  margin-top: 6px;
 }
 
 /* role progression inside one org */
@@ -263,9 +374,9 @@ h3 {
 .timeline {
   display: flex;
   flex-direction: column;
-  gap: 28px;
-  margin-left: 5px;
-  padding-left: 26px;
+  gap: 22px;
+  margin: 14px 0 0 4px;
+  padding-left: 22px;
   border-left: 1px solid var(--rule);
 }
 
@@ -273,14 +384,18 @@ h3 {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 2px;
+}
+
+.step .body {
+  margin-top: 6px;
 }
 
 .step::before {
   content: '';
   position: absolute;
-  left: -32px;
-  top: 7px;
+  left: -27px;
+  top: 8px;
   width: 9px;
   height: 9px;
   border-radius: 50%;
@@ -289,90 +404,104 @@ h3 {
 }
 
 .step.current::before {
-  width: 11px;
-  height: 11px;
   border: 0;
   background: var(--accent);
 }
 
-.step .body {
-  max-width: 640px;
-}
+/* research findings: short text, one figure */
 
-/* rows: text on the left, one figure on the right */
-
-.rows {
+.findings {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
   display: flex;
   flex-direction: column;
-  border-bottom: 1px solid var(--rule-soft);
 }
 
-.row {
+.finding {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 4px 24px;
-  padding: 13px 0;
+  gap: 2px 24px;
+  padding: 11px 0;
   border-top: 1px solid var(--rule-soft);
   font-size: 15px;
   line-height: 1.5;
 }
 
-.row .what {
-  flex: 1 1 340px;
-  max-width: 620px;
+.finding .what {
+  flex: 1 1 320px;
+  max-width: 540px;
+  color: #b4b4b4;
 }
 
-.fig {
-  flex: 0 0 auto;
+.more {
+  border-top: 1px solid var(--rule-soft);
+}
+
+.more .findings {
+  margin-top: 0;
+}
+
+.more summary {
+  padding: 12px 0;
+  cursor: pointer;
+  list-style: none;
   font-family: var(--mono);
   font-size: 13px;
+  color: var(--dim);
+}
+
+.more summary::-webkit-details-marker {
+  display: none;
+}
+
+.more summary::before {
+  content: '+ ';
   color: var(--accent);
 }
 
-.row.project {
-  justify-content: flex-start;
-  gap: 6px 24px;
-  padding: 16px 0;
+.more[open] summary::before {
+  content: '- ';
 }
 
-.row.project .name {
-  flex: 0 0 130px;
-  font-family: var(--mono);
-  font-weight: 600;
+.more summary:hover {
   color: var(--bright);
 }
 
-.row.project .what {
-  flex: 1 1 280px;
-  max-width: none;
+/* honors */
+
+.honors {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: 720px;
 }
 
-.row.project .links {
-  flex: 1 1 100%;
+.honor {
   display: flex;
   flex-wrap: wrap;
-  gap: 20px;
-  font-family: var(--mono);
-  font-size: 13px;
+  align-items: baseline;
+  gap: 2px 20px;
+  padding: 14px 0;
+  border-top: 1px solid var(--rule-soft);
 }
 
-.row.honor {
-  justify-content: flex-start;
+.honor:first-child {
+  border-top: 0;
+  padding-top: 0;
 }
 
-.row.honor .place {
-  flex: 0 0 40px;
+.honor .place {
+  flex: 0 0 36px;
   font-family: var(--mono);
   font-weight: 600;
   color: var(--accent);
 }
 
-.row.honor .what {
-  flex: 1 1 320px;
-  max-width: none;
-  font-size: 16px;
+.honor .what {
+  flex: 1 1 300px;
   color: var(--bright);
 }
 
@@ -410,23 +539,7 @@ h3 {
   border-right: 1px solid var(--rule);
   font-family: var(--mono);
   font-size: 12px;
-  opacity: 0;
-  visibility: hidden;
-  transform: translate(10px, -50%);
-  transition:
-    opacity 0.35s ease,
-    transform 0.35s ease,
-    visibility 0s linear 0.35s;
-}
-
-.rail.shown {
-  opacity: 1;
-  visibility: visible;
-  transform: translate(0, -50%);
-  transition:
-    opacity 0.35s ease,
-    transform 0.35s ease,
-    visibility 0s;
+  transform: translateY(-50%);
 }
 
 .rail a {
@@ -480,6 +593,24 @@ h3 {
   }
 }
 
+@keyframes logo-in {
+  from {
+    opacity: 0;
+    transform: scale(0.5) rotate(-14deg);
+    filter: blur(6px);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.08) rotate(3deg);
+    filter: blur(0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
 @keyframes reveal {
   from {
     opacity: 0;
@@ -503,6 +634,12 @@ h3 {
       animation-timeline: view();
       animation-range: entry 0% entry 70%;
     }
+
+    .logo-wrap {
+      animation: logo-in linear both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 90%;
+    }
   }
 }
 
@@ -511,8 +648,6 @@ h3 {
     scroll-behavior: auto;
   }
 
-  .rail,
-  .rail.shown,
   .rail a,
   .rail-mark {
     transition: none;
@@ -522,6 +657,29 @@ h3 {
 @media (max-width: 520px) {
   .wrap {
     padding: 0 20px;
+  }
+
+  .item.with-logo {
+    grid-template-columns: 36px minmax(0, 1fr);
+    column-gap: 14px;
+  }
+
+  .logo {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+  }
+
+  .mono-tile {
+    font-size: 13px;
+  }
+
+  .section {
+    margin-top: 110px;
+  }
+
+  .sec-head h2 {
+    font-size: 19px;
   }
 
   .dir .perm {
