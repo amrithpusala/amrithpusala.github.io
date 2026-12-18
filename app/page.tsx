@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react'
 import CdPrompt from '@/components/CdPrompt'
 import SectionRail from '@/components/SectionRail'
+import { HTF_LOGO } from './logos'
 
 /* ------------------------------------------------------------------ */
 /* Content. Edit here; the layout below renders whatever is listed.    */
@@ -51,9 +52,9 @@ const RESEARCH = [
 ]
 const SHOWN = 3
 
-// Logo: an image (the org's favicon, via Google's favicon service) or, when
-// an org has no clean one, a monogram tile in the site's own style.
-type Logo = { domain?: string; text?: string }
+// Logo: the org's favicon (via Google's favicon service), an inlined image,
+// or a monogram tile in the site's own style.
+type Logo = { domain?: string; src?: string; text?: string }
 const fav = (domain: string) =>
   `https://www.google.com/s2/favicons?domain=${domain}&sz=128`
 
@@ -85,7 +86,7 @@ const EXPERIENCE: Entry[] = [
   },
   {
     org: 'MSquare Technologies',
-    logo: { text: 'M²' },
+    logo: { domain: 'msquaretechnology.com' },
     role: 'Software Engineering Intern, DataAgentX',
     date: 'Jun to Aug 2026',
     body: 'Owned the natural-language feature of an LLM agent that turns plain-English requests into data pipelines. Merged 8 PRs in 6 weeks.',
@@ -95,7 +96,7 @@ const EXPERIENCE: Entry[] = [
 const INVOLVEMENT: Entry[] = [
   {
     org: 'Hack the Future at Purdue',
-    logo: { text: 'HtF' },
+    logo: { src: HTF_LOGO },
     date: 'Sep 2025 to present',
     steps: [
       {
@@ -113,7 +114,7 @@ const INVOLVEMENT: Entry[] = [
   },
   {
     org: 'ML@Purdue',
-    logo: { text: 'ML' },
+    logo: { domain: 'mlpurdue.com' },
     date: 'Jan 2026 to present',
     steps: [
       {
@@ -218,10 +219,10 @@ function LogoTile({ logo }: { logo: Logo }) {
   return (
     <span className="logo-wrap" aria-hidden="true">
       <span className="logo">
-        {logo.domain ? (
+        {logo.domain || logo.src ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
-            src={fav(logo.domain)}
+            src={logo.src ?? fav(logo.domain as string)}
             alt=""
             width={44}
             height={44}
