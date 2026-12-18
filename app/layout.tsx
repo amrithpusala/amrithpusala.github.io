@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     url: 'https://amrithpusala.dev',
   },
   icons: {
-    icon: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230c0c0c'/><text x='50' y='72' font-family='monospace' font-size='70' font-weight='700' text-anchor='middle' fill='%23e8b04a'>$</text></svg>",
+    icon: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230c0c0c'/><text x='50' y='67' font-family='ui-monospace,Menlo,monospace' font-size='52' font-weight='600' letter-spacing='-3' text-anchor='middle' fill='%23ededed'>ap</text></svg>",
   },
 }
 
