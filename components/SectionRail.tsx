@@ -4,6 +4,7 @@ import { useEffect, useState, type CSSProperties } from 'react'
 
 // Sections shown in the rail, in page order. `id` matches the section's id.
 const SECTIONS = [
+  { id: 'top', label: '~/' },
   { id: 'about', label: 'about' },
   { id: 'research', label: 'research/' },
   { id: 'experience', label: 'experience/' },
@@ -14,7 +15,6 @@ const SECTIONS = [
 
 export default function SectionRail() {
   const [active, setActive] = useState(0)
-  const [shown, setShown] = useState(false)
 
   useEffect(() => {
     const els = SECTIONS.map((s) => document.getElementById(s.id))
@@ -35,9 +35,6 @@ export default function SectionRail() {
       if (window.scrollY + vh >= doc.scrollHeight - 4) current = els.length - 1
 
       setActive(current)
-      // Stay hidden on the landing screen.
-      const first = els[0]
-      setShown(!!first && first.getBoundingClientRect().top <= vh * 0.6)
     }
 
     function onScroll() {
@@ -56,7 +53,7 @@ export default function SectionRail() {
 
   return (
     <nav
-      className={shown ? 'rail shown' : 'rail'}
+      className="rail"
       aria-label="On this page"
       style={{ '--at': active } as CSSProperties}
     >
