@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     title: 'Amrith Pusala',
     description,
     type: 'website',
-    url: 'https://amrithpusala.github.io',
+    url: 'https://amrithpusala.dev',
   },
   icons: {
     icon: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230c0c0c'/><text x='50' y='72' font-family='monospace' font-size='70' font-weight='700' text-anchor='middle' fill='%23e8b04a'>$</text></svg>",
