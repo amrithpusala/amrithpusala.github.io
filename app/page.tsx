@@ -14,10 +14,19 @@ const DIRECTORIES = [
   { href: '#honors', name: 'honors/', count: '3 awards' },
 ]
 
+// The first three show by default; the rest sit behind "more results".
 const RESEARCH = [
   {
     what: 'Reproduced a training-free counterfactual pipeline (paper accepted at AAAI) on all 186 CARLA cases, matching its recovery score',
     fig: '0.682 vs 0.682',
+  },
+  {
+    what: "Rendered counterfactuals in reconstructed real driving scenes: a scripted lead-car brake on nuScenes matched the CARLA benchmark's effect size",
+    fig: '0.039 vs 0.029',
+  },
+  {
+    what: 'Building a counterfactual benchmark from reconstructed real driving scenes with reactive simulated traffic (Waymax)',
+    fig: 'in progress',
   },
   {
     what: 'Showed depth-warped counterfactuals degrade over the prediction horizon, barely beating a copied frame',
@@ -28,12 +37,8 @@ const RESEARCH = [
     fig: '+5.3 dB PSNR',
   },
   {
-    what: "Rendered counterfactuals in reconstructed real driving scenes: a scripted lead-car brake on nuScenes matched the CARLA benchmark's effect size",
-    fig: '0.039 vs 0.029',
-  },
-  {
     what: 'Built a ground-truth-free check that flags bad novel views from the share of a car the cameras never saw',
-    fig: 'τ = 0.81',
+    fig: '\u03c4 = 0.81',
   },
   {
     what: 'Converted Waymo Perception scenes into Waymax traffic-simulator scenarios and back with a near-lossless round trip',
@@ -43,56 +48,72 @@ const RESEARCH = [
     what: 'Rendered a simulator-controlled brake on real Waymo footage, with edit checks passing',
     fig: '7 of 8 checks',
   },
-  {
-    what: 'Building a counterfactual benchmark from reconstructed real driving scenes with reactive simulated traffic (Waymax)',
-    fig: 'in progress',
-  },
 ]
+const SHOWN = 3
+
+// Logo: an image (the org's favicon, via Google's favicon service) or, when
+// an org has no clean one, a monogram tile in the site's own style.
+type Logo = { domain?: string; text?: string }
+const fav = (domain: string) =>
+  `https://www.google.com/s2/favicons?domain=${domain}&sz=128`
 
 type Step = { title: string; date: string; body: ReactNode; current?: boolean }
 type Entry = {
   org: string
+  logo: Logo
   date: string
   role?: string
   body?: ReactNode
   steps?: Step[]
 }
 
+const LAB: Entry = {
+  org: 'Purdue Digital Twin Lab',
+  logo: { domain: 'purdue.edu' },
+  role: 'Undergraduate Researcher',
+  date: 'Oct 2026 to present',
+  body: 'Counterfactual prediction for autonomous-driving world models: what a camera would have seen if the car had driven a different path. Advised by Prof. Ziran Wang, mentored by Dr. Jiaru Zhang.',
+}
+
 const EXPERIENCE: Entry[] = [
   {
     org: 'Johnson & Johnson',
+    logo: { domain: 'jnj.com' },
+    role: 'Software Developer (R)',
     date: 'Aug to Dec 2026',
-    role: 'Software developer (R)',
-    body: "Contributed 6 merge-ready PRs to an internal R package for exposure-response analysis in clinical pharmacology, through a Jira, Bitbucket, and Jenkins CI/CD workflow. Wrote ~100 testthat unit tests for 4 untested modules, reaching 98 to 100% line coverage without touching source code. Fixed a plotting bug that silently deleted users' workspace variables, turned 31 crashing tests into clean skips when optional packages are missing, and kept every build passing through upstream API changes and merge conflicts.",
+    body: "Shipped 6 merge-ready PRs to an internal R package for clinical pharmacology, adding ~100 unit tests (98 to 100% coverage) and fixing a bug that wiped users' workspace variables.",
   },
   {
     org: 'MSquare Technologies',
+    logo: { text: 'M²' },
+    role: 'Software Engineering Intern, DataAgentX',
     date: 'Jun to Aug 2026',
-    role: 'Software engineering intern, DataAgentX',
-    body: 'Owned the natural-language feature of an LLM agent that turns plain-English requests into ETL/ELT pipelines across PostgreSQL, Snowflake, and Salesforce. Merged 8 PRs in 6 weeks, built 14 typed MCP tools, and fixed a silent data-loss bug with 26 regression tests.',
+    body: 'Owned the natural-language feature of an LLM agent that turns plain-English requests into data pipelines. Merged 8 PRs in 6 weeks.',
   },
 ]
 
 const INVOLVEMENT: Entry[] = [
   {
     org: 'Hack the Future at Purdue',
+    logo: { text: 'HtF' },
     date: 'Sep 2025 to present',
     steps: [
       {
         title: 'Project Manager',
         date: 'Oct 2026 to present',
         current: true,
-        body: 'One of 8 team leads selected from 600+ applicants. Leading a team through a year-long pro bono build for a nonprofit (project 2, in progress).',
+        body: 'One of 8 team leads picked from 600+ applicants, leading a year-long pro bono build for a nonprofit.',
       },
       {
         title: 'Software Engineer',
         date: 'Sep 2025 to present',
-        body: "Project 1: built the backend REST API, JWT auth, and role-based access control across 15+ endpoints for nonprofit Pratigya's football tournament platform (MERN), serving 400+ participants across 32 teams, plus a Haversine-based algorithm that pairs teams geographically and suggests match venues.",
+        body: "Built the backend API, auth, and access control for a nonprofit's football tournament platform serving 400+ players.",
       },
     ],
   },
   {
     org: 'ML@Purdue',
+    logo: { text: 'ML' },
     date: 'Jan 2026 to present',
     steps: [
       {
@@ -107,7 +128,7 @@ const INVOLVEMENT: Entry[] = [
         body: (
           <>
             Built <a href="#projects">CodeSentry</a> and presented it at the
-            club&apos;s Spring 2026 symposium.
+            Spring 2026 symposium.
           </>
         ),
       },
@@ -115,42 +136,44 @@ const INVOLVEMENT: Entry[] = [
   },
   {
     org: 'Google Developer Groups',
+    logo: { domain: 'gdg.community.dev' },
+    role: 'Software Engineer',
     date: 'Jan to May 2026',
-    role: 'Software engineer',
-    body: 'Built the end-to-end pipeline for an AI fitness-coaching app for Purdue students: a Flutter client to serverless Cloud Functions to the Gemini API, with Firestore caching to eliminate redundant API calls.',
+    body: 'Built the pipeline behind an AI fitness-coaching app: Flutter client, Cloud Functions, and the Gemini API.',
   },
   {
     org: 'Code Ninjas',
+    logo: { domain: 'codeninjas.com' },
+    role: 'Coding Instructor',
     date: 'Nov 2023 to Aug 2026, seasonal',
-    role: 'Coding instructor',
-    body: 'Taught a project-based Java, Python, and JavaScript curriculum to 70+ students from kindergarten through 9th grade, with 1-on-1 mentoring.',
+    body: 'Taught Java, Python, and JavaScript to 70+ students from kindergarten through 9th grade.',
   },
 ]
 
 const PROJECTS = [
   {
-    name: 'codesentry/',
-    what: 'GitHub App that reviews pull requests with cross-file context, with a PyTorch bug-risk classifier as a triage stage',
-    fig: '73.4% recall, 2 ms',
+    name: 'CodeSentry',
+    what: 'GitHub App that reviews pull requests with cross-file context.',
+    fig: '73.4% recall',
     live: 'https://code-sentry-ai.vercel.app',
     source: 'https://github.com/amrithpusala/CodeSentry',
   },
   {
-    name: 'pokerlens/',
-    what: 'Neural network surrogate for 200K Monte Carlo simulations of poker hand equity',
+    name: 'PokerLens',
+    what: 'Neural network that stands in for 200K Monte Carlo simulations of poker hand equity.',
     fig: '6,000x faster',
     live: 'https://pokerlens-psi.vercel.app',
     source: 'https://github.com/amrithpusala/pokerlens',
   },
   {
-    name: 'symptoscan/',
-    what: 'Diagnostic matching over 40,000+ MIMIC-IV records',
+    name: 'SymptoScan',
+    what: 'Diagnostic matching over 40,000+ MIMIC-IV records.',
     fig: '12% less error',
     source: 'https://github.com/25sreddy/Sympto-Scan',
   },
   {
-    name: 'legallens/',
-    what: 'NLP app that simplifies legal text',
+    name: 'LegalLens',
+    what: 'NLP app that simplifies legal text.',
     fig: '2nd, Congressional App Challenge',
   },
 ]
@@ -180,49 +203,73 @@ const HONORS = [
 // Stagger for the landing lines, in milliseconds.
 const delay = (ms: number) => ({ '--i': ms }) as CSSProperties
 
-function Prompt({ children }: { children: ReactNode }) {
+function Prompt({ children, count }: { children: ReactNode; count?: string }) {
   return (
-    <h2 className="rv">
-      <span className="p">$</span> {children}
-    </h2>
+    <header className="sec-head">
+      <h2>
+        <span className="p">$</span> {children}
+      </h2>
+      {count && <span className="sec-count">{count}</span>}
+    </header>
   )
 }
 
-function EntryBlock({ entry }: { entry: Entry }) {
-  if (entry.steps) {
-    return (
-      <div className="entry spaced">
-        <div className="head rv">
-          <span className="org">{entry.org}</span>
-          <span className="date">{entry.date}</span>
-        </div>
-        <div className="timeline">
-          {entry.steps.map((step) => (
-            <div
-              key={step.title}
-              className={step.current ? 'step current rv' : 'step rv'}
-            >
-              <div className="head">
-                <span className="title">{step.title}</span>
-                <span className="date">{step.date}</span>
-              </div>
-              <p className="body">{step.body}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    )
-  }
-
+function LogoTile({ logo }: { logo: Logo }) {
   return (
-    <div className="entry rv">
-      <div className="head">
-        <span className="org">{entry.org}</span>
-        <span className="date">{entry.date}</span>
+    <span className="logo-wrap" aria-hidden="true">
+      <span className="logo">
+        {logo.domain ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={fav(logo.domain)}
+            alt=""
+            width={44}
+            height={44}
+            loading="lazy"
+          />
+        ) : (
+          <span className="mono-tile">{logo.text}</span>
+        )}
+      </span>
+    </span>
+  )
+}
+
+function Item({ entry, children }: { entry: Entry; children?: ReactNode }) {
+  return (
+    <article className="item with-logo rv">
+      <LogoTile logo={entry.logo} />
+      <div className="item-main">
+        <h3 className="org">{entry.org}</h3>
+        {entry.role && <p className="role">{entry.role}</p>}
+        <p className="date">{entry.date}</p>
+        {entry.body && <p className="body">{entry.body}</p>}
+        {children}
+        {entry.steps && (
+          <div className="timeline">
+            {entry.steps.map((step) => (
+              <div
+                key={step.title}
+                className={step.current ? 'step current' : 'step'}
+              >
+                <p className="role">{step.title}</p>
+                <p className="date">{step.date}</p>
+                <p className="body">{step.body}</p>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
-      {entry.role && <span className="role">{entry.role}</span>}
-      <p className="body">{entry.body}</p>
-    </div>
+    </article>
+  )
+}
+
+function Finding({ row }: { row: { what: string; fig: string } }) {
+  return (
+    <li className="finding">
+      <span className="what">{row.what}</span>
+      <span className="fig">{row.fig}</span>
+    </li>
   )
 }
 
@@ -276,77 +323,76 @@ export default function Home() {
         </section>
 
         <section id="research" className="section">
-          <Prompt>ls research/</Prompt>
-          <div className="entry">
-            <div className="head rv">
-              <span className="org">Purdue Digital Twin Lab</span>
-              <span className="date">Oct 2026 to present</span>
-            </div>
-            <p className="body rv">
-              Undergraduate researcher with Prof. Ziran Wang, mentored by Dr.
-              Jiaru Zhang. I study counterfactual prediction for
-              autonomous-driving world models: what a camera would have seen if
-              the car had driven a different path.
-            </p>
-          </div>
-          <div className="rows">
-            {RESEARCH.map((row) => (
-              <div key={row.fig + row.what} className="row rv">
-                <span className="what">{row.what}</span>
-                <span className="fig">{row.fig}</span>
-              </div>
-            ))}
+          <Prompt count="1 lab">ls research/</Prompt>
+          <div className="items">
+            <Item entry={LAB}>
+              <ul className="findings">
+                {RESEARCH.slice(0, SHOWN).map((row) => (
+                  <Finding key={row.what} row={row} />
+                ))}
+              </ul>
+              <details className="more">
+                <summary>{RESEARCH.length - SHOWN} more results</summary>
+                <ul className="findings">
+                  {RESEARCH.slice(SHOWN).map((row) => (
+                    <Finding key={row.what} row={row} />
+                  ))}
+                </ul>
+              </details>
+            </Item>
           </div>
         </section>
 
         <section id="experience" className="section">
-          <Prompt>ls professional-experience/</Prompt>
-          <div className="entries">
+          <Prompt count="2 roles">ls professional-experience/</Prompt>
+          <div className="items">
             {EXPERIENCE.map((entry) => (
-              <EntryBlock key={entry.org} entry={entry} />
+              <Item key={entry.org} entry={entry} />
             ))}
           </div>
         </section>
 
         <section id="involvement" className="section">
-          <Prompt>ls involvement/</Prompt>
-          <div className="entries">
+          <Prompt count="4 orgs">ls involvement/</Prompt>
+          <div className="items">
             {INVOLVEMENT.map((entry) => (
-              <EntryBlock key={entry.org} entry={entry} />
+              <Item key={entry.org} entry={entry} />
             ))}
           </div>
         </section>
 
         <section id="projects" className="section">
-          <Prompt>ls projects/</Prompt>
-          <div className="rows">
+          <Prompt count="4 projects">ls projects/</Prompt>
+          <div className="items">
             {PROJECTS.map((project) => (
-              <div key={project.name} className="row project rv">
-                <span className="name">{project.name}</span>
-                <span className="what">{project.what}</span>
-                <span className="fig">{project.fig}</span>
-                {(project.live || project.source) && (
-                  <span className="links">
-                    {project.live && <a href={project.live}>live</a>}
-                    {project.source && <a href={project.source}>source</a>}
-                  </span>
-                )}
-              </div>
+              <article key={project.name} className="item rv">
+                <div className="item-head">
+                  <h3 className="org">{project.name}</h3>
+                  {(project.live || project.source) && (
+                    <span className="links">
+                      {project.live && <a href={project.live}>live</a>}
+                      {project.source && <a href={project.source}>source</a>}
+                    </span>
+                  )}
+                </div>
+                <p className="body">{project.what}</p>
+                <p className="fig">{project.fig}</p>
+              </article>
             ))}
           </div>
         </section>
 
         <section id="honors" className="section">
-          <Prompt>ls honors/</Prompt>
-          <div className="rows">
+          <Prompt count="3 awards">ls honors/</Prompt>
+          <ul className="honors">
             {HONORS.map((honor) => (
-              <div key={honor.what} className="row honor rv">
+              <li key={honor.what} className="honor rv">
                 <span className="place">{honor.place}</span>
                 <span className="what">{honor.what}</span>
                 <span className="date">{honor.date}</span>
-              </div>
+              </li>
             ))}
-          </div>
+          </ul>
         </section>
       </main>
 
